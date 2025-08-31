@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Heart, Shield, Home, Users, Calendar, Clock, Phone, Mail, MapPin, Star, CheckCircle, Sunrise, Coffee, Utensils, Music, Book, Sun, Brush, Leaf } from "lucide-react";
-
+import heroImage from './hero.jpg';
+import logo from './logo.png';
 function Lightbox({ images, index, onClose, onPrev, onNext }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
@@ -60,16 +61,20 @@ function Header({ isVisible }) {
       <Container>
         <nav className="flex items-center justify-between py-4" aria-label="Primary">
           <a href="#home" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[var(--georgian-brown)] to-[var(--georgian-accent)] shadow-lg group-hover:shadow-xl transition-shadow duration-300 flex items-center justify-center">
+            <div className="relative position: relative">
+              {/* <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[var(--georgian-brown)] to-[var(--georgian-accent)] shadow-lg group-hover:shadow-xl transition-shadow duration-300 flex items-center justify-center">
                 <div className="h-8 w-8 rounded-xl bg-white/20 flex items-center justify-center">
                   <Home className="h-4 w-4 text-white" />
                 </div>
-              </div>
+              </div> */}
+
+                <img src={logo} alt="Logo" className="h-20 w-20 object-cover position: static" />
+
+
             </div>
             <div>
-              <span className="text-xl font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--georgian-brown)] transition-colors">Georgian Oasis</span>
-              <p className="text-sm text-[var(--georgian-sage)] font-medium">Assisted Living</p>
+              {/* <span className="text-xl font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--georgian-brown)] transition-colors">Georgian Oasis</span> */}
+              {/* <p className="text-sm text-[var(--georgian-sage)] font-medium">Assisted Living</p> */}
             </div>
           </a>
           
@@ -827,13 +832,14 @@ function Footer() {
           {/* Logo and Description */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center">
+              {/* <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center">
                 <Home className="h-5 w-5 text-white" />
               </div>
               <div>
                 <span className="text-xl font-bold">Georgian Oasis</span>
                 <p className="text-sm text-white/80">Assisted Living</p>
-              </div>
+              </div> */}
+              <img src={logo} alt="Logo" className="h-20 w-20 object-cover position: static" />
             </div>
             <p className="text-white/80 leading-relaxed max-w-md">
               Providing compassionate, personalized care in a warm, home-like environment. Licensed RCFE facility dedicated to enhancing quality of life for our residents and their families.
@@ -905,7 +911,7 @@ export default function App() {
 
   const images = [
     {
-      src: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=600&fit=crop",
+      src: heroImage,
       alt: "Cozy living room with comfortable seating and warm lighting"
     },
     {
