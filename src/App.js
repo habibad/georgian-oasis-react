@@ -1,29 +1,34 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, use } from "react";
 import { Heart, Shield, Home, Users, Calendar, Clock, Phone, Mail, MapPin, Star, CheckCircle, Sunrise, Coffee, Utensils, Music, Book, Sun, Brush, Leaf } from "lucide-react";
 import heroImage from './hero.jpg';
 import logo from './logo.png';
+import ContactSuccess from "./common-component/ContactSuccess";
+// import  gsap  from "gsap";
+
+
+
 function Lightbox({ images, index, onClose, onPrev, onNext }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
       <div className="relative max-h-full max-w-4xl">
-        <img 
-          src={images[index].src} 
-          alt={images[index].alt} 
+        <img
+          src={images[index].src}
+          alt={images[index].alt}
           className="max-h-[80vh] max-w-full rounded-lg object-contain"
         />
-        <button 
+        <button
           onClick={onPrev}
           className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-3 text-white hover:bg-white/30 transition-colors"
         >
           ←
         </button>
-        <button 
+        <button
           onClick={onNext}
           className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-3 text-white hover:bg-white/30 transition-colors"
         >
           →
         </button>
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 rounded-full bg-white/20 p-2 text-white hover:bg-white/30 transition-colors"
         >
@@ -68,7 +73,7 @@ function Header({ isVisible }) {
                 </div>
               </div> */}
 
-                <img src={logo} alt="Logo" className="h-20 w-20 object-cover position: static" />
+              <img src={logo} alt="Logo" className="h-20 w-20 object-cover position: static" />
 
 
             </div>
@@ -77,7 +82,7 @@ function Header({ isVisible }) {
               {/* <p className="text-sm text-[var(--georgian-sage)] font-medium">Assisted Living</p> */}
             </div>
           </a>
-          
+
           <button
             className="md:hidden rounded-xl p-2 hover:bg-[var(--georgian-light)] focus:outline-none focus:ring-4 focus:ring-[var(--georgian-light)] transition-colors"
             aria-expanded={open}
@@ -89,9 +94,9 @@ function Header({ isVisible }) {
               <path d={open ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
             </svg>
           </button>
-          
+
           <ul id="menu" className={`${open ? 'block' : 'hidden'} absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md border-b border-[var(--georgian-light)] md:relative md:top-auto md:left-auto md:right-auto md:bg-transparent md:border-0 md:backdrop-blur-none md:flex md:items-center md:gap-8 text-sm font-medium shadow-lg md:shadow-none`}>
-            {[ 
+            {[
               ["Home", "#home", Home],
               ["Services", "#services", Heart],
               ["Gallery", "#gallery", Users],
@@ -273,9 +278,9 @@ function ComfortHighlights({ isVisible }) {
 
         <div className="grid gap-8 lg:grid-cols-3">
           {items.map((item, index) => (
-            <div 
-              key={item.title} 
-              data-animate 
+            <div
+              key={item.title}
+              data-animate
               id={`comfort-${index}`}
               className={`animate-fade-up ${isVisible[`comfort-${index}`] ? 'visible' : ''} group card-hover`}
               style={{ animationDelay: `${index * 0.2}s` }}
@@ -366,9 +371,9 @@ function Services({ isVisible }) {
 
         <div className="grid gap-8 lg:grid-cols-3 mb-16">
           {tiers.map((tier, index) => (
-            <div 
-              key={tier.name} 
-              data-animate 
+            <div
+              key={tier.name}
+              data-animate
               id={`service-${index}`}
               className={`animate-fade-up ${isVisible[`service-${index}`] ? 'visible' : ''}`}
               style={{ animationDelay: `${index * 0.2}s` }}
@@ -381,7 +386,7 @@ function Services({ isVisible }) {
                     </div>
                   </div>
                 )}
-                
+
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--georgian-brown)]/10">
                   <tier.icon className="h-8 w-8 text-[var(--georgian-brown)]" />
                 </div>
@@ -398,8 +403,8 @@ function Services({ isVisible }) {
                   ))}
                 </ul>
 
-                <a 
-                  href="#contact" 
+                <a
+                  href="#contact"
                   className="inline-flex items-center gap-2 rounded-2xl border-2 border-[var(--georgian-brown)] px-6 py-3 text-[var(--georgian-brown)] hover:bg-[var(--georgian-brown)] hover:text-white transition-all duration-300 font-medium w-full justify-center"
                 >
                   <Calendar className="h-4 w-4" />
@@ -444,21 +449,21 @@ function Gallery({ images, onOpen, isVisible }) {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {images.slice(0, 6).map((img, i) => (
-            <div 
-              key={i} 
-              data-animate 
+            <div
+              key={i}
+              data-animate
               id={`gallery-${i}`}
               className={`animate-fade-up ${isVisible[`gallery-${i}`] ? 'visible' : ''} group`}
               style={{ animationDelay: `${i * 0.1}s` }}
             >
-              <button 
-                onClick={() => onOpen(i)} 
+              <button
+                onClick={() => onOpen(i)}
                 className="relative w-full overflow-hidden rounded-2xl focus:outline-none focus:ring-4 focus:ring-[var(--georgian-brown)]/30 card-hover"
               >
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img 
-                    src={img.src} 
-                    alt={img.alt} 
+                  <img
+                    src={img.src}
+                    alt={img.alt}
                     className="h-full w-full object-cover transition-all duration-500 group-hover:scale-110"
                   />
                 </div>
@@ -480,7 +485,7 @@ function Gallery({ images, onOpen, isVisible }) {
         </div>
 
         <div className="text-center mt-12">
-          <button 
+          <button
             onClick={() => onOpen(0)}
             className="inline-flex items-center gap-2 rounded-2xl border-2 border-[var(--georgian-brown)] px-8 py-4 text-[var(--georgian-brown)] hover:bg-[var(--georgian-brown)] hover:text-white transition-all duration-300 font-medium"
           >
@@ -505,7 +510,7 @@ function Activities({ isVisible }) {
             A variety of activities to keep our residents active, engaged, and happy
           </p>
         </div>
-        
+
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Exercise Classes", "Physical activity tailored to individual abilities", Sunrise],
@@ -513,9 +518,9 @@ function Activities({ isVisible }) {
             ["Gardening", "Grow your own vegetables and flowers in our garden", Leaf],
             ["Music Therapy", "Engage with live music for relaxation and joy", Music],
           ].map(([title, description, Icon], index) => (
-            <div 
-              key={index} 
-              data-animate 
+            <div
+              key={index}
+              data-animate
               id={`activity-${index}`}
               className={`animate-fade-up ${isVisible[`activity-${index}`] ? 'visible' : ''} card-hover`}
               style={{ animationDelay: `${index * 0.1}s` }}
@@ -544,8 +549,8 @@ function Activities({ isVisible }) {
             <p className="text-[var(--text-secondary)] leading-relaxed mb-6">
               Our structured but flexible daily routine includes morning exercises, creative activities, social time, and peaceful evening programs designed to promote wellness and community connection.
             </p>
-            <a 
-              href="#contact" 
+            <a
+              href="#contact"
               className="inline-flex items-center gap-2 rounded-2xl button-primary px-6 py-3 text-white font-medium shadow-lg"
             >
               <Clock className="h-4 w-4" />
@@ -570,7 +575,7 @@ function About({ isVisible }) {
             At Georgian Oasis, we offer a unique blend of professional care and homelike comforts, creating a safe, loving environment for our residents
           </p>
         </div>
-        
+
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div data-animate id="about-content" className={`animate-fade-up ${isVisible['about-content'] ? 'visible' : ''}`}>
             <div className="space-y-8">
@@ -634,6 +639,7 @@ function About({ isVisible }) {
 }
 
 function Contact({ formSent, onSubmit }) {
+  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -641,21 +647,40 @@ function Contact({ formSent, onSubmit }) {
     message: ''
   });
 
+  const [displayContactSuccess, setDisplayContactSuccess] = useState(false);
+  const displaySuccessMessage = () =>{
+    setDisplayContactSuccess(true);
+  }
   const handleInputChange = (e) => {
     setFormData(prev => ({
       ...prev,
       [e.target.name]: e.target.value
     }));
+    console.log("Form submitted:", formData);
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    // e.preventDefault();
+    
     onSubmit();
+
     // Reset form after submission
     setTimeout(() => {
       setFormData({ name: '', email: '', phone: '', message: '' });
     }, 2000);
   };
+ 
+  const handleContactClick = (e) => {
+   e.preventDefault();
+   console.log('====================================');
+   console.log(e);
+   console.log('====================================');
+    if(!formData.name && !formData.email && !formData.message ){
+       console.log("clicked");
+      displaySuccessMessage();
+    }
+    
+  }
 
   return (
     <section id="contact" className="bg-white">
@@ -674,7 +699,7 @@ function Contact({ formSent, onSubmit }) {
           <div className="order-2 lg:order-1">
             <div className="rounded-3xl border border-[var(--georgian-light)] bg-gradient-to-br from-[var(--georgian-cream)] to-white p-8 shadow-lg">
               <h3 className="text-2xl font-bold text-[var(--text-primary)] mb-6">Send us a Message</h3>
-              
+
               {formSent ? (
                 <div className="text-center py-8">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 mx-auto mb-4">
@@ -684,65 +709,66 @@ function Contact({ formSent, onSubmit }) {
                   <p className="text-[var(--text-secondary)]">We'll get back to you within 24 hours.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form className="space-y-6">
                   <div>
                     <label htmlFor="name" className="block text-[var(--text-primary)] font-medium mb-2">Full Name *</label>
-                    <input 
-                      type="text" 
-                      id="name" 
+                    <input
+                      type="text"
+                      id="name"
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className="w-full p-4 border border-[var(--georgian-light)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--georgian-brown)] focus:border-transparent transition-colors" 
-                      placeholder="Your full name" 
-                      required 
+                      className="w-full p-4 border border-[var(--georgian-light)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--georgian-brown)] focus:border-transparent transition-colors"
+                      placeholder="Your full name"
+                      required
                     />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-[var(--text-primary)] font-medium mb-2">Email Address *</label>
-                    <input 
-                      type="email" 
-                      id="email" 
+                    <input
+                      type="email"
+                      id="email"
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className="w-full p-4 border border-[var(--georgian-light)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--georgian-brown)] focus:border-transparent transition-colors" 
-                      placeholder="your.email@example.com" 
-                      required 
+                      className="w-full p-4 border border-[var(--georgian-light)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--georgian-brown)] focus:border-transparent transition-colors"
+                      placeholder="your.email@example.com"
+                      required
                     />
                   </div>
                   <div>
                     <label htmlFor="phone" className="block text-[var(--text-primary)] font-medium mb-2">Phone Number</label>
-                    <input 
-                      type="tel" 
-                      id="phone" 
+                    <input
+                      type="tel"
+                      id="phone"
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full p-4 border border-[var(--georgian-light)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--georgian-brown)] focus:border-transparent transition-colors" 
-                      placeholder="(555) 123-4567" 
+                      className="w-full p-4 border border-[var(--georgian-light)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--georgian-brown)] focus:border-transparent transition-colors"
+                      placeholder="(555) 123-4567"
                     />
                   </div>
                   <div>
                     <label htmlFor="message" className="block text-[var(--text-primary)] font-medium mb-2">Message *</label>
-                    <textarea 
-                      id="message" 
+                    <textarea
+                      id="message"
                       name="message"
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full p-4 border border-[var(--georgian-light)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--georgian-brown)] focus:border-transparent transition-colors" 
-                      rows="5" 
-                      placeholder="Tell us about your needs or questions..." 
+                      className="w-full p-4 border border-[var(--georgian-light)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--georgian-brown)] focus:border-transparent transition-colors"
+                      rows="5"
+                      placeholder="Tell us about your needs or questions..."
                       required
                     ></textarea>
                   </div>
-                  <button 
-                    type="submit" 
-                    className="w-full px-6 py-4 button-primary text-white rounded-xl font-medium shadow-lg flex items-center justify-center gap-2"
+                  <button
+                    type="submit"
+                    className="w-full px-6 py-4 button-primary text-white rounded-xl font-medium shadow-lg flex items-center justify-center gap-2" onClick={handleContactClick}
                   >
                     <Mail className="h-5 w-5" />
                     Send Message
                   </button>
+                  {displayContactSuccess ? <ContactSuccess/> : null}
                 </form>
               )}
             </div>
@@ -763,7 +789,7 @@ function Contact({ formSent, onSubmit }) {
                       <p className="text-[var(--text-secondary)]">(555) 123-4567</p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-start gap-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--georgian-brown)]/10">
                       <Mail className="h-5 w-5 text-[var(--georgian-brown)]" />
@@ -773,7 +799,7 @@ function Contact({ formSent, onSubmit }) {
                       <p className="text-[var(--text-secondary)]">info@georgianoasis.com</p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-start gap-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--georgian-brown)]/10">
                       <MapPin className="h-5 w-5 text-[var(--georgian-brown)]" />
@@ -786,7 +812,7 @@ function Contact({ formSent, onSubmit }) {
                       </p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-start gap-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--georgian-brown)]/10">
                       <Clock className="h-5 w-5 text-[var(--georgian-brown)]" />
@@ -807,8 +833,8 @@ function Contact({ formSent, onSubmit }) {
                 <p className="text-[var(--text-secondary)] mb-6">
                   Ready to see our facility? Call us directly to schedule a personal tour at your convenience.
                 </p>
-                <a 
-                  href="tel:5551234567" 
+                <a
+                  href="tel:5551234567"
                   className="inline-flex items-center gap-2 rounded-2xl button-primary px-6 py-3 text-white font-medium shadow-lg w-full justify-center"
                 >
                   <Phone className="h-5 w-5" />
@@ -850,12 +876,12 @@ function Footer() {
           <div>
             <h3 className="font-bold mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              {[ 
-                ["Services", "#services"], 
-                ["Gallery", "#gallery"], 
-                ["Activities", "#activities"], 
-                ["About", "#about"], 
-                ["Contact", "#contact"] 
+              {[
+                ["Services", "#services"],
+                ["Gallery", "#gallery"],
+                ["Activities", "#activities"],
+                ["About", "#about"],
+                ["Contact", "#contact"]
               ].map(([label, href]) => (
                 <li key={label}>
                   <a href={href} className="text-white/80 hover:text-white transition-colors">
